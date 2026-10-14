@@ -276,7 +276,7 @@ The implementation of Torus AI is built using modern, production-ready technolog
 - **Styling:** Tailwind CSS with utility abstractions (`clsx`, `tailwind-merge`).
 - **Icons & Visuals:** Lucide React, Recharts for analytics, ReactFlow for architecture graphs.
 - **Backend & Persistence:** Next.js API Routes, Firebase Authentication, Firebase Admin SDK, Cloud Firestore.
-- **Inference & Search:** Groq SDK (`llama-3.1-8b-instant`), Google Generative AI SDK, self-hosted SearXNG container.
+- **Inference & Search:** Groq SDK (`openai/gpt-oss-20b`), Google Generative AI SDK, self-hosted SearXNG container.
 - **Export & Protocols:** jsPDF, html2canvas, Model Context Protocol (MCP) JSON-RPC 2.0 handler.
 
 ### 6.1 Directory & Module Organization
@@ -333,7 +333,7 @@ const getGroqKeys = (): string[] => {
 const groqKeys = getGroqKeys()
 let currentKeyIndex = 0
 export let groq = new Groq({ apiKey: groqKeys[currentKeyIndex] || '' })
-export const GROQ_MODEL = 'llama-3.1-8b-instant'
+export const GROQ_MODEL = 'openai/gpt-oss-20b'
 
 export async function askGroq(prompt: string, maxTokens = 1000): Promise<string> {
   let attempts = 0

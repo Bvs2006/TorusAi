@@ -19,7 +19,8 @@ export let groq = new Groq({
   apiKey: groqKeys[currentKeyIndex],
 })
 
-export const GROQ_MODEL = 'llama-3.1-8b-instant'
+// Groq decommissioned llama-3.1-8b-instant for developer-tier accounts.
+export const GROQ_MODEL = 'openai/gpt-oss-20b'
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
 
@@ -52,6 +53,12 @@ export async function askGroq(prompt: string, maxTokens = 1000): Promise<string>
         } else {
           throw new Error('AI services are currently unavailable. Please check your API keys or wait a moment.');
         }
+      }
+      // Model IDs can be retired independently of API keys. Fall back when
+      // Groq no longer serves the selected model.
+      if (error?.status === 404 && process.env.GEMINI_API_KEY) {
+        console.warn('[Groq] Model or endpoint not found (404). Falling back to Gemini.')
+        return await askGemini(prompt, maxTokens)
       }
       throw error;
     }

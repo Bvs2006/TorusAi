@@ -75,7 +75,7 @@ export async function generateAIResponse(
     }
 
     // Default to Groq
-    const model = 'llama-3.3-70b-versatile'
+    const model = 'openai/gpt-oss-120b'
     const completion = await groq.chat.completions.create({
       messages: [
         { role: 'system', content: systemPrompt },
