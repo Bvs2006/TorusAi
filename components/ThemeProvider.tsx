@@ -21,29 +21,20 @@ export function useTheme() {
 
 export default function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>('light')
-  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
     const saved = localStorage.getItem('torus-theme') as Theme | null
-    const initial = saved || 'dark'
+    const initial: Theme = saved === 'dark' ? 'dark' : 'light'
     setTheme(initial)
     document.documentElement.classList.toggle('dark', initial === 'dark')
   }, [])
 
   const toggleTheme = useCallback(() => {
-    setTheme(prev => {
-      const next = prev === 'light' ? 'dark' : 'light'
-      localStorage.setItem('torus-theme', next)
-      document.documentElement.classList.toggle('dark', next === 'dark')
-      return next
-    })
-  }, [])
-
-  // Prevent flash of wrong theme
-  if (!mounted) {
-    return <>{children}</>
-  }
+    const next: Theme = theme === 'light' ? 'dark' : 'light'
+    localStorage.setItem('torus-theme', next)
+    document.documentElement.classList.toggle('dark', next === 'dark')
+    setTheme(next)
+  }, [theme])
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, isDark: theme === 'dark' }}>

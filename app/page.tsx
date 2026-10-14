@@ -46,13 +46,13 @@ export default async function LandingPage() {
       {/* ─────────────────────────────────────────────────────────────
           1. NAVIGATION BAR
           ───────────────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#08080c]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/85 dark:border-white/[0.08] dark:bg-[#08080c]/85 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 text-2xl font-bold tracking-tight text-white group">
+          <Link href="/" className="flex items-center gap-2.5 text-2xl font-bold tracking-tight text-neutral-900 dark:text-white group">
             <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-600 via-indigo-500 to-cyan-400 flex items-center justify-center p-[1.5px] transition-transform duration-300 group-hover:scale-105">
-              <div className="w-full h-full rounded-full bg-[#08080c] flex items-center justify-center">
+              <div className="w-full h-full rounded-full bg-white dark:bg-[#08080c] flex items-center justify-center">
                 <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-purple-400 to-cyan-400" />
               </div>
             </div>
@@ -63,12 +63,12 @@ export default async function LandingPage() {
           </Link>
 
           {/* Center Links */}
-          <nav className="hidden md:flex items-center gap-8 text-[14px] text-white/60 font-medium">
-            <Link href="#solutions" className="hover:text-white transition-colors">Products</Link>
-            <Link href="#features" className="hover:text-white transition-colors">Features</Link>
-            <Link href="#mcp" className="hover:text-white transition-colors">Developers</Link>
-            <Link href="/tools" className="hover:text-white transition-colors">Tool Hub</Link>
-            <Link href="#team" className="hover:text-white transition-colors">Company</Link>
+          <nav className="hidden md:flex items-center gap-8 text-[14px] text-neutral-600 dark:text-white/60 font-medium">
+            <Link href="#solutions" className="hover:text-neutral-950 dark:hover:text-white transition-colors">Products</Link>
+            <Link href="#features" className="hover:text-neutral-950 dark:hover:text-white transition-colors">Features</Link>
+            <Link href="#mcp" className="hover:text-neutral-950 dark:hover:text-white transition-colors">Developers</Link>
+            <Link href="/tools" className="hover:text-neutral-950 dark:hover:text-white transition-colors">Tool Hub</Link>
+            <Link href="#team" className="hover:text-neutral-950 dark:hover:text-white transition-colors">Company</Link>
           </nav>
 
           {/* Right Action Buttons */}
@@ -76,7 +76,7 @@ export default async function LandingPage() {
             <ThemeToggle />
             <Link
               href="/login"
-              className="text-[14px] font-medium text-white/70 hover:text-white px-4 py-2 transition-colors"
+              className="text-[14px] font-medium text-neutral-700 dark:text-white/70 hover:text-neutral-950 dark:hover:text-white px-4 py-2 transition-colors"
             >
               Sign In
             </Link>
@@ -100,19 +100,19 @@ export default async function LandingPage() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-gradient-to-b from-purple-600/20 via-indigo-500/10 to-transparent blur-[120px] pointer-events-none" />
 
           {/* Micro Tag */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md mb-8 text-[12px] font-mono text-purple-300">
-            <Sparkles size={13} className="text-purple-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-purple-200 bg-white/80 dark:border-white/10 dark:bg-white/[0.03] backdrop-blur-md mb-8 text-[12px] font-mono text-purple-700 dark:text-purple-300">
+            <Sparkles size={13} className="text-purple-600 dark:text-purple-400" />
             <span>Search-Grounded Architecture & Prompt Engine</span>
           </div>
 
           {/* Main Headline - Editorial Serif */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-serif font-normal tracking-tight text-white max-w-4xl mx-auto leading-[1.08] mb-6">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-serif font-normal tracking-tight text-neutral-950 dark:text-white max-w-4xl mx-auto leading-[1.08] mb-6">
             Create reliable AI architectures <br />
-            <span className="italic font-light text-white/90">for complex challenges</span>
+            <span className="italic font-light text-neutral-600 dark:text-white/90">for complex challenges</span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed mb-10 font-normal">
+          <p className="text-lg md:text-xl text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed mb-10 font-normal">
             Torus grounds LLMs with real-time web search to generate optimal tech stacks, visual system blueprints, and step-by-step IDE prompts.
           </p>
 
@@ -126,7 +126,7 @@ export default async function LandingPage() {
             </Link>
             <Link
               href="/tools"
-              className="inline-flex items-center justify-center gap-2 text-[14px] font-medium text-white/90 bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 px-6 py-3 rounded-full transition-all duration-200 backdrop-blur-md"
+              className="inline-flex items-center justify-center gap-2 text-[14px] font-medium text-neutral-700 bg-white/80 hover:bg-white border border-neutral-300 dark:text-white/90 dark:bg-white/[0.07] dark:hover:bg-white/[0.12] dark:border-white/15 px-6 py-3 rounded-full transition-all duration-200 backdrop-blur-md"
             >
               <Compass size={16} className="text-purple-400" />
               Explore Tool Hub
@@ -147,13 +147,13 @@ export default async function LandingPage() {
 
             {/* Floating Left Card: "Create Project" */}
             <div className="absolute top-6 left-2 sm:left-10 md:left-4 z-20 animate-float">
-              <div className="bg-[#12131c]/90 border border-white/15 rounded-2xl p-4 shadow-2xl backdrop-blur-xl text-left max-w-[240px]">
+              <div className="bg-white/90 dark:bg-[#12131c]/90 border border-neutral-200 dark:border-white/15 rounded-2xl p-4 shadow-2xl backdrop-blur-xl text-left max-w-[240px]">
                 <div className="flex items-center justify-between gap-3 mb-2.5">
-                  <span className="text-[13px] font-semibold text-white">Create Project</span>
+                  <span className="text-[13px] font-semibold text-neutral-900 dark:text-white">Create Project</span>
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="text-[11px] font-mono bg-white/[0.08] text-white/80 px-2.5 py-1 rounded-md border border-white/10">
+                  <div className="text-[11px] font-mono bg-neutral-100 text-neutral-600 dark:bg-white/[0.08] dark:text-white/80 px-2.5 py-1 rounded-md border border-neutral-200 dark:border-white/10">
                     Llama 3.3 70B
                   </div>
                   <button className="text-[11px] font-semibold bg-purple-600 text-white px-2.5 py-1 rounded-md hover:bg-purple-500">
@@ -165,14 +165,14 @@ export default async function LandingPage() {
 
             {/* Floating Right Card: Chat/Prompt Bubble */}
             <div className="absolute top-16 right-2 sm:right-10 md:right-4 z-20 animate-float-reverse">
-              <div className="bg-[#12131c]/90 border border-white/15 rounded-2xl p-4 shadow-2xl backdrop-blur-xl text-left max-w-[280px]">
+              <div className="bg-white/90 dark:bg-[#12131c]/90 border border-neutral-200 dark:border-white/15 rounded-2xl p-4 shadow-2xl backdrop-blur-xl text-left max-w-[280px]">
                 <div className="flex items-center gap-2.5 mb-2">
-                  <div className="w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-[10px] text-purple-300 font-mono">
+                  <div className="w-6 h-6 rounded-full bg-purple-50 dark:bg-purple-500/20 border border-purple-200 dark:border-purple-500/40 flex items-center justify-center text-[10px] text-purple-700 dark:text-purple-300 font-mono">
                     AI
                   </div>
-                  <span className="text-[12px] font-mono text-neutral-400">Step 3 / 7 Prompts</span>
+                  <span className="text-[12px] font-mono text-neutral-600 dark:text-neutral-400">Step 3 / 7 Prompts</span>
                 </div>
-                <p className="text-[12px] text-white/90 font-mono leading-relaxed bg-black/40 p-2.5 rounded-lg border border-white/5">
+                <p className="text-[12px] text-neutral-700 dark:text-white/90 font-mono leading-relaxed bg-neutral-100 dark:bg-black/40 p-2.5 rounded-lg border border-neutral-200 dark:border-white/5">
                   &quot;Generate PostgreSQL schema & session authentication context...&quot;
                 </p>
                 <div className="mt-2 flex items-center justify-between text-[11px] text-neutral-400">

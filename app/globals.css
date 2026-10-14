@@ -304,14 +304,26 @@ html:not(.dark) .bg-obsidian .bg-white.text-black:hover,
 html:not(.dark) .bg-obsidian .bg-white.text-neutral-900:hover {
   background-color: #1e293b !important;
 }
-html:not(.dark) .bg-obsidian .bg-\[\#0c0d15\],
-html:not(.dark) .bg-obsidian .bg-\[\#0e0f16\],
-html:not(.dark) .bg-obsidian .bg-\[\#0e101a\],
-html:not(.dark) .bg-obsidian .bg-\[\#11121b\] {
+html:not(.dark) .bg-obsidian :is(
+  [class~="bg-[#060609]"],
+  [class~="bg-[#07070b]"],
+  [class~="bg-[#08080c]"],
+  [class~="bg-[#0a0b10]"],
+  [class~="bg-[#0c0d14]"],
+  [class~="bg-[#0c0d15]"],
+  [class~="bg-[#0e0f16]"],
+  [class~="bg-[#0e0f17]"],
+  [class~="bg-[#0e101a]"],
+  [class~="bg-[#11121b]"],
+  [class~="bg-[#12131c]/90"]
+) {
   background-color: #ffffff !important;
   border-color: rgba(0, 0, 0, 0.08) !important;
   box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05) !important;
 }
+html:not(.dark) .bg-obsidian [class~="bg-[#151c28]"] { background-color: #eff6ff !important; }
+html:not(.dark) .bg-obsidian [class~="bg-[#162720]"] { background-color: #ecfdf5 !important; }
+html:not(.dark) .bg-obsidian [class~="bg-[#281b2c]"] { background-color: #faf5ff !important; }
 
 .bg-obsidian-card {
   background-color: #0e0f16;
@@ -374,6 +386,9 @@ html:not(.dark) .dark-grid-pattern {
   background: linear-gradient(to top, #ffffff, #a78bfa, #818cf8);
   border-radius: 9999px;
   animation: wavePulse 1.8s ease-in-out infinite alternate;
+}
+html:not(.dark) .soundwave-bar {
+  background: linear-gradient(to top, #7c3aed, #a78bfa, #6366f1);
 }
 
 @keyframes wavePulse {
