@@ -88,7 +88,7 @@ export default function PlannerPage() {
           <div className="flex items-center justify-between pb-4 mb-4 border-b border-neutral-100 dark:border-white/[0.06] text-xs font-mono text-neutral-500 dark:text-neutral-400">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Groq GPT OSS 20B · SearXNG Grounded</span>
+              <span>Grok 4.7 · SearXNG Grounded</span>
             </div>
             <span className="text-[10px] uppercase tracking-wider text-purple-600 dark:text-purple-400 font-bold">
               Zero-Cost Plan

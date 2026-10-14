@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { askGroq, parseJSON } from '@/lib/groq'
+import { askGrok } from '@/lib/xai'
+import { parseJSON } from '@/lib/groq'
 import { search, formatSearchResults } from '@/lib/searxng'
 import type { AIPlanResponse } from '@/types'
 import { adminDb, adminAuth } from '@/utils/firebase/admin'
@@ -95,7 +96,7 @@ Respond with ONLY valid JSON, no markdown:
   "complexity": "medium"
 }`
 
-    const raw = await askGroq(prompt, 1200)
+    const raw = await askGrok(prompt, 1200)
     const plan = parseJSON<AIPlanResponse>(raw)
 
     if (!plan) {
