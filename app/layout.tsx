@@ -1,10 +1,6 @@
 // app/layout.tsx
 import type { Metadata } from 'next'
-import { DM_Sans, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
-
-const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-body' })
-const jetBrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', weight: ['400', '500'] })
 
 export const metadata: Metadata = {
   title: 'Torus AI — Build anything. Ship everything.',
@@ -21,7 +17,7 @@ import ThemeProvider from '@/components/ThemeProvider'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${jetBrainsMono.variable}`}>
+    <html lang="en">
       <body className="bg-bg text-text font-body antialiased min-h-screen theme-transition">
         <ThemeProvider>
           {children}

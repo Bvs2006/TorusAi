@@ -13,7 +13,7 @@ const STEPS = ['Idea', 'Features', 'Architecture', 'Prompts', 'Blueprint', 'Depl
 export default function BlueprintPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const projectId = searchParams.get('project')
+  const projectId = searchParams?.get('project')
   const [project, setProject] = useState<Project | null>(null)
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState<'files' | 'api' | 'db' | 'env' | 'stack'>('files')

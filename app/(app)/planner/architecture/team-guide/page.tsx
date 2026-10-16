@@ -9,7 +9,7 @@ import { db } from '@/utils/firebase/client'
 export default function TeamGuidePage() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const projectId = searchParams.get('project')
+  const projectId = searchParams?.get('project')
   
   const [project, setProject] = useState<any>(null)
   const [loading, setLoading] = useState(true)

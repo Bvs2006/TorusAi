@@ -83,7 +83,7 @@ function toolLayerColor(layer?: string) {
 export default function ArchitecturePage() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const projectId = searchParams.get('project')
+  const projectId = searchParams?.get('project')
 
   const [project, setProject] = useState<any>(null)
   const [features, setFeatures] = useState<any[]>([])

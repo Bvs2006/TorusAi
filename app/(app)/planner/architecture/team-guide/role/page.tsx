@@ -9,8 +9,8 @@ import { db } from '@/utils/firebase/client'
 export default function RoleGuideDetailsPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const projectId = searchParams.get('project')
-  const roleTitle = searchParams.get('role')
+  const projectId = searchParams?.get('project')
+  const roleTitle = searchParams?.get('role')
   const teamGuideHref = `/planner/architecture/team-guide?project=${projectId || ''}`
   const roadmapStorageKey = projectId && roleTitle ? `torus-role-guide:${projectId}:${roleTitle}` : ''
   

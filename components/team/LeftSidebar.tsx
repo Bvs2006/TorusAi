@@ -7,7 +7,7 @@ import { useTeam } from '@/app/(app)/team/TeamContext'
 import { ChevronDown, Wrench, Search, Book, Clock, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 
 export function LeftSidebar() {
-  const pathname = usePathname()
+  const pathname = usePathname() ?? ''
   const router = useRouter()
   const { projects, activeProject, setActiveProjectById, activeRole, setActiveRole } = useTeam()
   const [isCollapsed, setIsCollapsed] = useState(false)

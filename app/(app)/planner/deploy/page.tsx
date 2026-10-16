@@ -166,7 +166,7 @@ function getDeploymentRecommendation(project: any): DeploymentRecommendation {
 
 export default function DeployPage() {
   const searchParams = useSearchParams()
-  const projectId = searchParams.get('project')
+  const projectId = searchParams?.get('project')
   
   const [project, setProject] = useState<any>(null)
   const [loading, setLoading] = useState(true)

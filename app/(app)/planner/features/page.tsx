@@ -30,7 +30,7 @@ const CAT_COLORS: Record<string, string> = {
 export default function FeaturesPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const projectId = searchParams.get('project')
+  const projectId = searchParams?.get('project')
   const [project, setProject] = useState<Project | null>(null)
   const [features, setFeatures] = useState<Feature[]>([])
   const [loading, setLoading] = useState(true)

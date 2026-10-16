@@ -9,23 +9,14 @@ import {
   Terminal,
   Layers,
   Cpu,
-  Search,
-  Zap,
   ExternalLink,
-  Code2,
-  Users,
   Bot,
-  MessageSquare,
-  ChevronRight,
-  Star,
   CheckCircle2,
-  ShieldCheck,
-  Flame,
-  Globe,
   Boxes,
   Compass
 } from 'lucide-react'
 import ThemeToggle from '@/components/ThemeToggle'
+import ScrollReveal from '@/components/ScrollReveal'
 
 // Soundwave bar heights array for visual frequency horizon
 const WAVE_BARS = [
@@ -41,7 +32,8 @@ export default async function LandingPage() {
   if (session) redirect('/dashboard')
 
   return (
-    <div className="min-h-screen bg-obsidian text-white/90 selection:bg-purple-500/30 selection:text-white antialiased font-sans">
+    <div className="landing-page min-h-screen bg-obsidian text-white/90 selection:bg-purple-500/30 selection:text-white antialiased font-sans">
+      <ScrollReveal />
       
       {/* ─────────────────────────────────────────────────────────────
           1. NAVIGATION BAR
@@ -68,7 +60,6 @@ export default async function LandingPage() {
             <Link href="#features" className="hover:text-neutral-950 dark:hover:text-white transition-colors">Features</Link>
             <Link href="#mcp" className="hover:text-neutral-950 dark:hover:text-white transition-colors">Developers</Link>
             <Link href="/tools" className="hover:text-neutral-950 dark:hover:text-white transition-colors">Tool Hub</Link>
-            <Link href="#team" className="hover:text-neutral-950 dark:hover:text-white transition-colors">Company</Link>
           </nav>
 
           {/* Right Action Buttons */}
@@ -95,25 +86,25 @@ export default async function LandingPage() {
         {/* ─────────────────────────────────────────────────────────────
             2. HERO SECTION: "Create reliable AI assistants for daily challenges"
             ───────────────────────────────────────────────────────────── */}
-        <section className="relative pt-24 pb-20 md:pt-32 md:pb-28 text-center px-6">
+        <section id="hero" className="relative pt-24 pb-20 md:pt-32 md:pb-28 text-center px-6">
           {/* Ambient Glow Horizon at Top */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-gradient-to-b from-purple-600/20 via-indigo-500/10 to-transparent blur-[120px] pointer-events-none" />
 
           {/* Micro Tag */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-purple-200 bg-white/80 dark:border-white/10 dark:bg-white/[0.03] backdrop-blur-md mb-8 text-[12px] font-mono text-purple-700 dark:text-purple-300">
             <Sparkles size={13} className="text-purple-600 dark:text-purple-400" />
-            <span>Search-Grounded Architecture & Prompt Engine</span>
+            <span>Search-grounded planning for software teams</span>
           </div>
 
           {/* Main Headline - Editorial Serif */}
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-serif font-normal tracking-tight text-neutral-950 dark:text-white max-w-4xl mx-auto leading-[1.08] mb-6">
-            Create reliable AI architectures <br />
-            <span className="italic font-light text-neutral-600 dark:text-white/90">for complex challenges</span>
+            From idea to launch, <br />
+            <span className="italic font-light text-neutral-600 dark:text-white/90">with a plan you can trust.</span>
           </h1>
 
           {/* Subtitle */}
           <p className="text-lg md:text-xl text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed mb-10 font-normal">
-            Torus grounds LLMs with real-time web search to generate optimal tech stacks, visual system blueprints, and step-by-step IDE prompts.
+            Turn a rough idea into a grounded tech stack, clear architecture, and step-by-step build plan your team can put to work.
           </p>
 
           {/* CTA Buttons */}
@@ -122,81 +113,47 @@ export default async function LandingPage() {
               href="/signup"
               className="inline-flex items-center justify-center gap-2 text-[14px] font-semibold text-black bg-white hover:bg-neutral-100 px-7 py-3 rounded-full transition-all duration-200 shadow-lg hover:shadow-white/20 hover:scale-[1.02]"
             >
-              Try Now <ArrowRight size={16} />
+              Start building <ArrowRight size={16} />
             </Link>
             <Link
               href="/tools"
               className="inline-flex items-center justify-center gap-2 text-[14px] font-medium text-neutral-700 bg-white/80 hover:bg-white border border-neutral-300 dark:text-white/90 dark:bg-white/[0.07] dark:hover:bg-white/[0.12] dark:border-white/15 px-6 py-3 rounded-full transition-all duration-200 backdrop-blur-md"
             >
               <Compass size={16} className="text-purple-400" />
-              Explore Tool Hub
+              Explore the platform
             </Link>
           </div>
 
-          {/* Visual Showcase: Avatar Silhouette + Floating UI Cards */}
-          <div className="relative max-w-4xl mx-auto mt-6 pt-10">
-            {/* Ambient Backlight for Central Silhouette */}
-            <div className="absolute inset-x-0 bottom-12 h-64 bg-gradient-to-t from-purple-900/30 via-indigo-900/20 to-transparent blur-3xl pointer-events-none" />
-
-            {/* Silhouette Figure Illustration */}
-            <div className="relative mx-auto w-56 h-56 md:w-72 md:h-72 flex items-end justify-center pointer-events-none select-none">
-              <svg viewBox="0 0 200 200" className="w-full h-full fill-neutral-900 drop-shadow-[0_0_35px_rgba(168,85,247,0.35)]">
-                <path d="M100 20 C85 20, 72 32, 72 48 C72 60, 78 70, 88 74 C60 84, 40 112, 40 148 L160 148 C160 112, 140 84, 112 74 C122 70, 128 60, 128 48 C128 32, 115 20, 100 20 Z" />
-              </svg>
+          <div className="landing-product-preview" aria-label="Preview of a generated Torus project plan">
+            <div className="preview-toolbar">
+              <div className="preview-window-dots"><i /><i /><i /></div>
+              <span className="preview-breadcrumb">Torus <span>/</span> Project workspace</span>
+              <span className="preview-status"><CheckCircle2 size={13} /> Blueprint ready</span>
             </div>
-
-            {/* Floating Left Card: "Create Project" */}
-            <div className="absolute top-6 left-2 sm:left-10 md:left-4 z-20 animate-float">
-              <div className="bg-white/90 dark:bg-[#12131c]/90 border border-neutral-200 dark:border-white/15 rounded-2xl p-4 shadow-2xl backdrop-blur-xl text-left max-w-[240px]">
-                <div className="flex items-center justify-between gap-3 mb-2.5">
-                  <span className="text-[13px] font-semibold text-neutral-900 dark:text-white">Create Project</span>
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="preview-layout">
+              <aside className="preview-sidebar">
+                <span className="preview-sidebar-label">YOUR PROJECT</span>
+                <strong><Layers size={15} /> AI sprint planner</strong>
+                <span className="preview-side-link active"><Compass size={14} /> Overview</span>
+                <span className="preview-side-link"><Boxes size={14} /> Architecture</span>
+                <span className="preview-side-link"><Terminal size={14} /> Build phases</span>
+              </aside>
+              <div className="preview-main">
+                <div className="preview-title-row">
+                  <div><span className="preview-eyebrow">PROJECT BLUEPRINT</span><h3>AI sprint planner</h3></div>
+                  <span className="preview-ready">Ready to build</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <div className="text-[11px] font-mono bg-neutral-100 text-neutral-600 dark:bg-white/[0.08] dark:text-white/80 px-2.5 py-1 rounded-md border border-neutral-200 dark:border-white/10">
-                    Llama 3.3 70B
-                  </div>
-                  <button className="text-[11px] font-semibold bg-purple-600 text-white px-2.5 py-1 rounded-md hover:bg-purple-500">
-                    Deploy
-                  </button>
+                <p className="preview-description">A focused roadmap for a team planning and sprint tracking app.</p>
+                <div className="preview-stack">
+                  <span><Cpu size={14} /> Recommended stack</span>
+                  <strong>Next.js <b>·</b> TypeScript <b>·</b> PostgreSQL</strong>
+                </div>
+                <div className="preview-phase-list">
+                  <div><span><b>01</b> Foundation & authentication</span><CheckCircle2 size={15} /></div>
+                  <div><span><b>02</b> Sprint planning workspace</span><ArrowRight size={15} /></div>
+                  <div><span><b>03</b> Testing & deployment</span><span className="preview-muted">Next up</span></div>
                 </div>
               </div>
-            </div>
-
-            {/* Floating Right Card: Chat/Prompt Bubble */}
-            <div className="absolute top-16 right-2 sm:right-10 md:right-4 z-20 animate-float-reverse">
-              <div className="bg-white/90 dark:bg-[#12131c]/90 border border-neutral-200 dark:border-white/15 rounded-2xl p-4 shadow-2xl backdrop-blur-xl text-left max-w-[280px]">
-                <div className="flex items-center gap-2.5 mb-2">
-                  <div className="w-6 h-6 rounded-full bg-purple-50 dark:bg-purple-500/20 border border-purple-200 dark:border-purple-500/40 flex items-center justify-center text-[10px] text-purple-700 dark:text-purple-300 font-mono">
-                    AI
-                  </div>
-                  <span className="text-[12px] font-mono text-neutral-600 dark:text-neutral-400">Step 3 / 7 Prompts</span>
-                </div>
-                <p className="text-[12px] text-neutral-700 dark:text-white/90 font-mono leading-relaxed bg-neutral-100 dark:bg-black/40 p-2.5 rounded-lg border border-neutral-200 dark:border-white/5">
-                  &quot;Generate PostgreSQL schema & session authentication context...&quot;
-                </p>
-                <div className="mt-2 flex items-center justify-between text-[11px] text-neutral-400">
-                  <span className="flex items-center gap-1 text-emerald-400">
-                    <CheckCircle2 size={12} /> Ready for Cursor
-                  </span>
-                  <span className="text-[10px] font-mono">420ms</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Glowing Soundwave / Frequency Horizon across the bottom of Hero */}
-            <div className="soundwave-horizon mt-4">
-              {WAVE_BARS.map((height, idx) => (
-                <div
-                  key={idx}
-                  className="soundwave-bar"
-                  style={{
-                    height: `${height}px`,
-                    animationDelay: `${(idx % 12) * 0.15}s`,
-                    opacity: 0.3 + (height / 125) * 0.7,
-                  }}
-                />
-              ))}
             </div>
           </div>
         </section>
@@ -237,7 +194,7 @@ export default async function LandingPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               
               {/* Card 1: Stack Grounding */}
-              <div className="wireframe-box bg-[#0c0d14] border border-white/[0.08] rounded-2xl p-8 relative overflow-hidden group">
+              <div data-scroll-reveal data-reveal-delay="0" className="wireframe-box bg-[#0c0d14] border border-white/[0.08] rounded-2xl p-8 relative overflow-hidden group">
                 <div className="w-16 h-16 mb-8 flex items-center justify-center">
                   {/* Geometric Octagram SVG in Pink/Purple */}
                   <svg viewBox="0 0 100 100" className="w-full h-full stroke-purple-400 fill-none stroke-[1.5] transition-transform duration-500 group-hover:rotate-45">
@@ -254,7 +211,7 @@ export default async function LandingPage() {
               </div>
 
               {/* Card 2: Visual Architecture */}
-              <div className="wireframe-box bg-[#0c0d14] border border-white/[0.08] rounded-2xl p-8 relative overflow-hidden group">
+              <div data-scroll-reveal data-reveal-delay="90" className="wireframe-box bg-[#0c0d14] border border-white/[0.08] rounded-2xl p-8 relative overflow-hidden group">
                 <div className="w-16 h-16 mb-8 flex items-center justify-center">
                   {/* Geometric Target / Diamond SVG in Cyan */}
                   <svg viewBox="0 0 100 100" className="w-full h-full stroke-cyan-400 fill-none stroke-[1.5] transition-transform duration-500 group-hover:scale-105">
@@ -272,7 +229,7 @@ export default async function LandingPage() {
               </div>
 
               {/* Card 3: Execution Velocity */}
-              <div className="wireframe-box bg-[#0c0d14] border border-white/[0.08] rounded-2xl p-8 relative overflow-hidden group">
+              <div data-scroll-reveal data-reveal-delay="180" className="wireframe-box bg-[#0c0d14] border border-white/[0.08] rounded-2xl p-8 relative overflow-hidden group">
                 <div className="w-16 h-16 mb-8 flex items-center justify-center">
                   {/* Geometric Matrix Cube SVG in Emerald */}
                   <svg viewBox="0 0 100 100" className="w-full h-full stroke-emerald-400 fill-none stroke-[1.5] transition-transform duration-500 group-hover:rotate-12">
@@ -325,7 +282,7 @@ export default async function LandingPage() {
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
                 
                 {/* Numbered Card 1: [1/10] */}
-                <div className="bg-white rounded-3xl p-7 border border-neutral-200/80 shadow-sm flex flex-col justify-between h-[360px] overflow-hidden relative group hover:border-neutral-400 transition-colors">
+                <div data-scroll-reveal data-reveal-delay="0" className="bg-white rounded-3xl p-7 border border-neutral-200/80 shadow-sm flex flex-col justify-between h-[360px] overflow-hidden relative group hover:border-neutral-400 transition-colors">
                   <div>
                     <span className="font-mono text-[13px] font-bold text-neutral-400 block mb-3">
                       [1/10]
@@ -351,7 +308,7 @@ export default async function LandingPage() {
                 </div>
 
                 {/* Numbered Card 2: [2/11] */}
-                <div className="bg-white rounded-3xl p-7 border border-neutral-200/80 shadow-sm flex flex-col justify-between h-[360px] overflow-hidden relative group hover:border-neutral-400 transition-colors">
+                <div data-scroll-reveal data-reveal-delay="100" className="bg-white rounded-3xl p-7 border border-neutral-200/80 shadow-sm flex flex-col justify-between h-[360px] overflow-hidden relative group hover:border-neutral-400 transition-colors">
                   <div>
                     <span className="font-mono text-[13px] font-bold text-neutral-400 block mb-3">
                       [2/11]
@@ -387,49 +344,40 @@ export default async function LandingPage() {
             5. SECTION 4: DARK METRICS & PARTNERS
                "Talkie build high trust agents drives results"
             ───────────────────────────────────────────────────────────── */}
-        <section className="px-4 sm:px-6 py-12">
+        <section id="workflow" className="px-4 sm:px-6 py-12">
           <div className="max-w-7xl mx-auto bg-[#0a0b10] border border-white/[0.08] rounded-[32px] sm:rounded-[44px] p-8 sm:p-14 lg:p-16">
             
             {/* Top Row: Tag & Serif Headline */}
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-12">
               <span className="font-mono text-[12px] text-neutral-400 uppercase tracking-widest">
-                [ Proven Impact ]
+                [ The workflow ]
               </span>
               <h2 className="text-3xl sm:text-5xl font-serif font-normal text-white max-w-2xl text-left md:text-right leading-tight">
-                Torus builds high trust architectures that drive results
+                A clear path from first idea to first release.
               </h2>
             </div>
 
-            {/* 3 Pastel-Tinted Stat Cards */}
+            {/* Three concrete steps, without unsupported performance claims. */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-              
-              {/* Card 1: Slate-Blue Tint */}
-              <div className="rounded-3xl p-8 bg-[#151c28] border border-[#223044] flex flex-col justify-between min-h-[200px]">
-                <div className="text-5xl sm:text-6xl font-sans font-bold text-[#7ca9f4] tracking-tight">
-                  75<span className="text-4xl font-normal">%</span>
-                </div>
+              <div data-scroll-reveal data-reveal-delay="0" className="rounded-3xl p-8 bg-[#151c28] border border-[#223044] flex flex-col justify-between min-h-[200px]">
+                <span className="font-mono text-sm text-[#7ca9f4]">01 / DISCOVER</span>
+                <h3 className="mt-8 text-2xl font-semibold text-white">Ground your choices</h3>
                 <p className="text-sm font-medium text-neutral-300 mt-6 leading-snug">
-                  Lowering overall scaffolding and architectural planning overhead
+                  Compare current tools and frameworks against your project needs.
                 </p>
               </div>
-
-              {/* Card 2: Sage-Green Tint */}
-              <div className="rounded-3xl p-8 bg-[#162720] border border-[#224032] flex flex-col justify-between min-h-[200px]">
-                <div className="text-5xl sm:text-6xl font-sans font-bold text-[#6ee7b7] tracking-tight">
-                  3.2<span className="text-3xl font-light">s</span>
-                </div>
+              <div data-scroll-reveal data-reveal-delay="100" className="rounded-3xl p-8 bg-[#162720] border border-[#224032] flex flex-col justify-between min-h-[200px]">
+                <span className="font-mono text-sm text-[#6ee7b7]">02 / DESIGN</span>
+                <h3 className="mt-8 text-2xl font-semibold text-white">See the architecture</h3>
                 <p className="text-sm font-medium text-neutral-300 mt-6 leading-snug">
-                  Average generation time from raw idea to full 7-phase build roadmap
+                  Turn your idea into a visual blueprint with clear system boundaries.
                 </p>
               </div>
-
-              {/* Card 3: Orchid/Purple Tint */}
-              <div className="rounded-3xl p-8 bg-[#281b2c] border border-[#442c4b] flex flex-col justify-between min-h-[200px]">
-                <div className="text-5xl sm:text-6xl font-sans font-bold text-[#e879f9] tracking-tight">
-                  4.9<span className="text-3xl">★</span>
-                </div>
+              <div data-scroll-reveal data-reveal-delay="200" className="rounded-3xl p-8 bg-[#281b2c] border border-[#442c4b] flex flex-col justify-between min-h-[200px]">
+                <span className="font-mono text-sm text-[#e879f9]">03 / BUILD</span>
+                <h3 className="mt-8 text-2xl font-semibold text-white">Move in focused phases</h3>
                 <p className="text-sm font-medium text-neutral-300 mt-6 leading-snug">
-                  Developer satisfaction score across 1,400+ generated project blueprints
+                  Follow implementation prompts shaped for your team and IDE.
                 </p>
               </div>
 
@@ -490,7 +438,7 @@ export default async function LandingPage() {
 
               {/* Right Column: Layered Folder Tab Graphic */}
               <div className="lg:col-span-7 flex justify-center">
-                <div className="relative w-full max-w-[480px] h-[340px] folder-stack">
+                <div data-scroll-reveal data-reveal-delay="100" className="relative w-full max-w-[480px] h-[340px] folder-stack">
                   
                   {/* Folder Tab 3 (Back) */}
                   <div className="folder-card absolute top-0 left-12 right-0 bg-neutral-200 rounded-3xl p-5 border border-neutral-300 shadow-md">
@@ -548,87 +496,10 @@ export default async function LandingPage() {
         </section>
 
         {/* ─────────────────────────────────────────────────────────────
-            7. SECTION 6: TEAM / ARCHITECTS
-               "Built by Developers. The Visionaries."
-            ───────────────────────────────────────────────────────────── */}
-        <section id="team" className="py-24 px-6 border-t border-white/[0.06] bg-[#08080c]">
-          <div className="max-w-7xl mx-auto">
-            
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="font-mono text-[12px] text-purple-400 uppercase tracking-widest block mb-3">
-                [ Team Torus // Engineering ]
-              </span>
-              <h2 className="text-3xl sm:text-5xl font-serif font-normal text-white tracking-tight mb-4">
-                Built by Developers.
-              </h2>
-              <p className="text-neutral-400 text-base">
-                Meet the architects and engineers who developed the Torus AI platform to empower the next generation of software builders.
-              </p>
-            </div>
-
-            {/* Team Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[
-                { name: 'APPARI MOHAN VENKATA NIKHIL', role: 'Team Leader', branch: 'AIML', roll: '24B11AI016', short: 'NIKHIL', college: 'AUS', linkedin: 'https://www.linkedin.com/in/nikhil-appari-365810309/', leader: true },
-                { name: 'BELLAMKONDA VENKATA SRUJITH', role: 'Member', branch: 'AIML', roll: '24B11AI033', short: 'SRUJITH', college: 'AUS', linkedin: 'https://www.linkedin.com/in/venkata-srujith-bellamkonda-b78626336/' },
-                { name: 'KOLAPARTHI RAVITEJA', role: 'Member', branch: 'AIML', roll: '24B11AI187', short: 'RAVI', college: 'AUS', linkedin: 'https://www.linkedin.com/in/raviteja-kolaparthi-a061b6333/' },
-                { name: 'PADALA SATYANARAYANA REDDY', role: 'Member', branch: 'AIML', roll: '24B11AI311', short: 'SATYA', college: 'AUS', linkedin: 'https://www.linkedin.com/in/satya-narayana-reddy-padala-091503335/' },
-                { name: 'YALAMANCHILI AKHIL', role: 'Member', branch: 'AIML', roll: '24B11AI461', short: 'AKHIL', college: 'AUS', linkedin: 'https://www.linkedin.com/in/yalamanchili-akhil-562ba42a9/' },
-                { name: 'YALLA SAI NAIDU', role: 'Member', branch: 'AIML', roll: '24B11AI464', short: 'SAI', college: 'AUS', linkedin: 'https://www.linkedin.com/in/sai-naidu-yalla-491a42337/' },
-              ].map((dev, i) => (
-                <div
-                  key={i}
-                  className={`rounded-2xl p-6 bg-[#0e0f17] border transition-all duration-300 hover:-translate-y-1 ${
-                    dev.leader ? 'border-purple-500/50 shadow-purple-500/10 shadow-lg' : 'border-white/[0.08] hover:border-white/20'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="w-10 h-10 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center font-serif text-lg text-white">
-                      {dev.short[0]}
-                    </span>
-                    {dev.leader ? (
-                      <span className="text-[10px] font-mono uppercase bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold px-2.5 py-1 rounded-full">
-                        Team Leader
-                      </span>
-                    ) : (
-                      <span className="text-[10px] font-mono uppercase text-neutral-400">
-                        {dev.role}
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="text-base font-bold text-white mb-1 line-clamp-1">
-                    {dev.name}
-                  </h3>
-                  <p className="text-xs font-mono text-purple-400 mb-4">
-                    {dev.branch} · {dev.roll}
-                  </p>
-
-                  <div className="flex items-center justify-between pt-4 border-t border-white/[0.06] text-xs">
-                    <span className="text-neutral-400 font-mono">{dev.college}</span>
-                    {dev.linkedin && (
-                      <a
-                        href={dev.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-neutral-400 hover:text-white flex items-center gap-1 transition-colors"
-                      >
-                        LinkedIn <ArrowUpRight size={13} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-          </div>
-        </section>
-
-        {/* ─────────────────────────────────────────────────────────────
             8. BOTTOM CTA BANNER: "Create your next AI agent with Talkie!"
                Glowing Wave Horizon
             ───────────────────────────────────────────────────────────── */}
-        <section className="relative py-24 sm:py-32 px-6 border-t border-white/[0.08] text-center overflow-hidden bg-[#060609]">
+        <section id="get-started" className="relative py-24 sm:py-32 px-6 border-t border-white/[0.08] text-center overflow-hidden bg-[#060609]">
           
           {/* Subtle Ambient Backlight */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-purple-600/20 blur-[140px] pointer-events-none" />
@@ -745,7 +616,6 @@ export default async function LandingPage() {
                 <li><a href="https://github.com/Bvs2006/TorusAi.git" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">GitHub</a></li>
                 <li><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">MCP Docs</a></li>
                 <li><Link href="/DOCUMENTATION.md" className="hover:text-white transition-colors">Documentation</Link></li>
-                <li><Link href="#team" className="hover:text-white transition-colors">Team Torus</Link></li>
               </ul>
             </div>
           </div>
