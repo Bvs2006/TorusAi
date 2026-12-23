@@ -38,6 +38,39 @@ export interface StreakBadge {
   streak_value: number
 }
 
+export interface RecommendedLayerTool {
+  id?: string
+  name: string
+  description?: string
+  category?: string
+  layer?: string
+  reason?: string
+  relevance?: number
+  configuration?: string
+}
+
+export interface ArchitectureGraphNode {
+  id: string
+  category: string
+  toolId: string
+  position: { x: number; y: number }
+  customReason?: string
+}
+
+export interface ArchitectureGraphEdge {
+  id: string
+  source: string
+  target: string
+  label?: string
+}
+
+export interface ArchitectureGraphState {
+  nodes: ArchitectureGraphNode[]
+  edges: ArchitectureGraphEdge[]
+  presetId?: string
+  updated_at?: string
+}
+
 export interface Project {
   id: string
   user_id: string
@@ -48,6 +81,9 @@ export interface Project {
   budget: string
   status: 'active' | 'completed' | 'paused'
   stack?: Stack
+  architecture_graph?: ArchitectureGraphState
+  ai_tools_by_layer?: Record<string, RecommendedLayerTool[]>
+  stack_dirty?: boolean
   estimated_hours?: number
   created_at: string
   features?: Feature[]
@@ -84,13 +120,21 @@ export interface Stack {
   auth: StackItem
   ai: StackItem
   deployment?: StackItem
+  storage?: StackItem
+  cdn?: StackItem
+  email?: StackItem
+  payments?: StackItem
+  monitoring?: StackItem
+  analytics?: StackItem
 }
 
 export interface StackItem {
+  id?: string
   name: string
   reason: string
   free: boolean
   docs_url?: string
+  cost_per_month?: string
 }
 
 export interface Badge {

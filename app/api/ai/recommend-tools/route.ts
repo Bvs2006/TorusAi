@@ -1,20 +1,93 @@
 // app/api/ai/recommend-tools/route.ts
 import { askGroq } from '@/lib/groq'
 
+const FALLBACK_TOOLS = [
+  {
+    id: 'fb-v0',
+    name: 'v0 by Vercel',
+    description: 'Generate clean React & Tailwind UI components from plain English prompts.',
+    category: 'Code',
+    layer: 'Frontend',
+    reason: 'Fastest way to scaffold responsive screens and dashboards.',
+    relevance: 94,
+  },
+  {
+    id: 'fb-cursor-fe',
+    name: 'Cursor',
+    description: 'AI-first code editor for assembling pages, state, and API integrations.',
+    category: 'Code',
+    layer: 'Frontend',
+    reason: 'Keeps full component context while vibe coding.',
+    relevance: 96,
+  },
+  {
+    id: 'fb-claude-code',
+    name: 'Claude Code / Windsurf',
+    description: 'Agentic coding tools ideal for writing typed API routes and validation.',
+    category: 'Agents',
+    layer: 'Backend',
+    reason: 'Handles multi-file backend wiring and error handling safely.',
+    relevance: 92,
+  },
+  {
+    id: 'fb-postman-ai',
+    name: 'Postman AI',
+    description: 'Generate API tests and inspect request/response payloads quickly.',
+    category: 'Code',
+    layer: 'Backend',
+    reason: 'Verifies endpoints before connecting frontend forms.',
+    relevance: 85,
+  },
+  {
+    id: 'fb-drizzle-studio',
+    name: 'Drizzle / Schema Studio',
+    description: 'Visual database explorer for reviewing tables, relations, and seed data.',
+    category: 'Vector DB',
+    layer: 'Data',
+    reason: 'Makes inspecting records simple without memorizing SQL.',
+    relevance: 90,
+  },
+  {
+    id: 'fb-gemini-studio',
+    name: 'Google AI Studio',
+    description: 'Test prompts, structured JSON outputs, and model limits interactively.',
+    category: 'LLMs',
+    layer: 'Data',
+    reason: 'Quickly tune AI prompts before embedding them in API routes.',
+    relevance: 88,
+  },
+  {
+    id: 'fb-sentry-ai',
+    name: 'Sentry Autofix',
+    description: 'Captures runtime errors and suggests root-cause fixes automatically.',
+    category: 'Agents',
+    layer: 'DevOps',
+    reason: 'Catches production crashes vibe coders might miss manually.',
+    relevance: 91,
+  },
+  {
+    id: 'fb-vercel-previews',
+    name: 'Vercel Preview Deploys',
+    description: 'Automatic live URLs for every commit to test builds safely.',
+    category: 'Code',
+    layer: 'DevOps',
+    reason: 'Zero-config deployments with instant rollback.',
+    relevance: 93,
+  },
+]
+
 export async function POST(req: Request) {
   try {
     const { projectIdea, features, platform, stack } = await req.json()
 
-    const prompt = `You are an expert AI tools architect. Based on the project requirements, recommend the BEST AI tools for different layers.
+    const prompt = `You are an expert AI tools architect helping vibe coders pick AI development tools for each layer.
 
-Project Idea: "${projectIdea}"
-Platform: ${platform}
-Features: ${features?.map((f: any) => f.name || f.title).filter(Boolean).join(', ') || 'Not specified'}
-Tech Stack: ${JSON.stringify(stack)}
+Project Idea: "${projectIdea || 'Full-stack web app'}"
+Platform: ${platform || 'web'}
+Features: ${features?.map((f: any) => f.name || f.title).filter(Boolean).slice(0, 12).join(', ') || 'Not specified'}
+Tech Stack: ${JSON.stringify(stack || {})}
 
-Recommend AI tools organized by layer (Frontend, Backend, Data/ML, DevOps):
-
-For each layer, recommend 2-3 SPECIFIC AI tools that would be most useful.
+Recommend 2 SPECIFIC AI dev/workflow tools for EACH layer: Frontend, Backend, Data, DevOps.
 
 Format your response as ONLY valid JSON (no markdown, no code blocks):
 {
@@ -25,45 +98,39 @@ Format your response as ONLY valid JSON (no markdown, no code blocks):
       "description": "Brief description",
       "category": "LLMs|Agents|Image Generation|Speech-to-Text|Search|Vector DB|Code|Embeddings",
       "layer": "Frontend|Backend|Data|DevOps",
-      "level": 1,
-      "reason": "Why this tool is recommended for this specific project",
-      "relevance": 95,
-      "configuration": "Step-by-step guide: 1. Get API key from tool's dashboard. 2. Add to .env.local file as NEXT_PUBLIC_TOOL_API_KEY. 3. Initialize in your code with the API key. 4. For Frontend: use client-side SDK or API calls. For Backend: use server-side SDK with authentication. For Data: set up data pipelines and vector storage. For DevOps: configure deployment settings and monitoring."
+      "reason": "Why this tool helps build this specific project",
+      "relevance": 95
     }
   ]
 }
 
-Example tools by category:
-- LLMs: GPT-4, Claude 3, Gemini Pro, Llama 2, Mistral
-- Agents: AutoGPT, AgentGPT, LangChain, CrewAI
-- Image Generation: DALL-E 3, Midjourney, Stable Diffusion, Leonardo.Ai
-- Speech-to-Text: Whisper, Rev, Descript
-- Search: Tavily, Perplexity, You.com Search
-- Vector DB: Pinecone, Weaviate, Qdrant, Milvus
-- Code: GitHub Copilot, Tabnine, Cursor
-- Embeddings: OpenAI Embeddings, Cohere, Hugging Face
-
 RESPOND ONLY WITH JSON:`
 
-    const response = await askGroq(prompt, 2000)
-    
+    const response = await askGroq(prompt, 1800)
+
     let jsonStr = response.trim()
     if (jsonStr.includes('```json')) {
       jsonStr = jsonStr.split('```json')[1].split('```')[0].trim()
     } else if (jsonStr.includes('```')) {
       jsonStr = jsonStr.split('```')[1].split('```')[0].trim()
     }
-    
+
     const result = JSON.parse(jsonStr)
-    
+    const tools = Array.isArray(result.tools) && result.tools.length > 0 ? result.tools : FALLBACK_TOOLS
+
     return Response.json({
-      tools: result.tools || []
+      tools,
+      fallback: !Array.isArray(result.tools) || result.tools.length === 0,
     })
   } catch (error: any) {
-    console.error('Tools recommendation error:', error)
-    return Response.json({ 
-      tools: [],
-      error: error.message
-    }, { status: 200 })
+    console.warn('Tools recommendation fallback used:', error?.message)
+    return Response.json(
+      {
+        tools: FALLBACK_TOOLS,
+        fallback: true,
+        warning: error?.message || 'Using curated AI tool recommendations.',
+      },
+      { status: 200 }
+    )
   }
 }

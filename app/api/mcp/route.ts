@@ -1,4 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { buildGraphFromStack, serializeGraphState } from '@/lib/architecture-graph'
+import { evaluateStackCompatibility, generateCursorRules, generateEnvTemplate } from '@/lib/stack-compatibility'
+import { findToolByName, getToolById, type ToolCategory } from '@/lib/tools-data'
+import { adminDb } from '@/utils/firebase/admin'
 
 export const dynamic = 'force-dynamic'
 
@@ -42,6 +46,21 @@ const tool = {
   },
 }
 
+const projectStackTool = {
+  name: 'torus_get_project_stack',
+  description: 'Fetch a saved Torus AI project stack, visual architecture graph, compatibility warnings, .env.example, and .cursorrules by projectId.',
+  inputSchema: {
+    type: 'object',
+    properties: {
+      projectId: {
+        type: 'string',
+        description: 'Firestore project ID from the Torus AI URL (?project=<id>).',
+      },
+    },
+    required: ['projectId'],
+  },
+}
+
 export async function POST(req: NextRequest) {
   try {
     const protocolVersion = req.headers.get('mcp-protocol-version') || DEFAULT_PROTOCOL_VERSION
@@ -79,7 +98,7 @@ export async function GET() {
     version: '1.0.0',
     transport: 'streamable-http',
     endpoint: '/api/mcp',
-    tools: [tool.name],
+    tools: [tool.name, projectStackTool.name],
     protocolVersions: SUPPORTED_PROTOCOL_VERSIONS,
   }))
 }
@@ -138,7 +157,7 @@ async function handleMessage(
 
   if (message.method === 'tools/list') {
     return result(message.id, {
-      tools: [tool],
+      tools: [tool, projectStackTool],
     })
   }
 
@@ -152,6 +171,17 @@ async function handleMessage(
 
   if (message.method === 'tools/call') {
     const { name, arguments: args = {} } = message.params || {}
+
+    if (name === projectStackTool.name) {
+      try {
+        const snapshot = await getProjectStackSnapshot(String(args.projectId || '').trim())
+        return result(message.id, {
+          content: [{ type: 'text', text: JSON.stringify(snapshot, null, 2) }],
+        })
+      } catch (err: any) {
+        return error(message.id, -32603, err?.message || 'Failed to load project stack')
+      }
+    }
 
     if (name !== tool.name) {
       return error(message.id, -32602, `Unknown tool: ${name}`)
@@ -213,6 +243,13 @@ async function buildIdeaPlan(args: any, origin: string) {
     stack,
   })
 
+  const graphBuilt = buildGraphFromStack(stack)
+  const graphState = serializeGraphState(graphBuilt.nodes, graphBuilt.edges)
+  const resolvedTools = graphBuilt.nodes.map((n) => n.data.tool)
+  const compat = evaluateStackCompatibility(
+    graphBuilt.nodes.map((n) => ({ id: n.id, toolId: n.data.tool.id, category: n.data.category }))
+  )
+
   return {
     idea,
     platform,
@@ -220,8 +257,12 @@ async function buildIdeaPlan(args: any, origin: string) {
     architecture: {
       overview: `${idea} should be built as a structured ${platform} product with a clear UI layer, API layer, data layer, authentication boundary, AI service layer, and deployment pipeline.`,
       stack,
+      graph: graphState,
+      compatibility: { score: compat.score, status: compat.overall, issues: compat.issues },
       phases,
     },
+    cursorRules: generateCursorRules(idea.slice(0, 60), idea, resolvedTools, compat.issues),
+    envTemplate: generateEnvTemplate(resolvedTools),
     developmentGuide: phases.map((phase: any) => ({
       phase: phase.name,
       duration: phase.duration,
@@ -239,6 +280,37 @@ async function buildIdeaPlan(args: any, origin: string) {
       ],
     },
     recommendedTools: toolsResponse?.tools?.length ? toolsResponse.tools : fallbackTools(),
+  }
+}
+
+async function getProjectStackSnapshot(projectId: string) {
+  if (!projectId) throw new Error('projectId is required')
+  const docSnap = await adminDb.collection('projects').doc(projectId).get()
+  if (!docSnap.exists) throw new Error(`Project ${projectId} not found`)
+
+  const data = docSnap.data() || {}
+  const stack = data.stack || {}
+  const graphBuilt = buildGraphFromStack(stack, data.architecture_graph)
+  const graphState = serializeGraphState(graphBuilt.nodes, graphBuilt.edges)
+  const resolvedTools = Object.entries(stack)
+    .map(([cat, item]: any) => (item?.id && getToolById(item.id)) || findToolByName(item?.name, cat as ToolCategory))
+    .filter(Boolean) as any[]
+  const compat = evaluateStackCompatibility(
+    graphBuilt.nodes.map((n) => ({ id: n.id, toolId: n.data.tool.id, category: n.data.category }))
+  )
+
+  return {
+    projectId,
+    name: data.name || 'Project',
+    idea: data.idea || '',
+    platform: data.platform || 'web',
+    stackDirty: Boolean(data.stack_dirty),
+    stack,
+    architectureGraph: graphState,
+    compatibility: { score: compat.score, status: compat.overall, issues: compat.issues },
+    envTemplate: generateEnvTemplate(resolvedTools),
+    cursorRules: generateCursorRules(data.name || 'Project', data.idea || '', resolvedTools, compat.issues),
+    aiToolsByLayer: data.ai_tools_by_layer || {},
   }
 }
 

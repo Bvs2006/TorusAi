@@ -279,6 +279,32 @@ function WorkspaceContent() {
 
       </header>
 
+      {/* Live Stack Sync Banner */}
+      {(project as any)?.stack_dirty && (
+        <div className="bg-amber-50 dark:bg-amber-500/10 border-b border-amber-200 dark:border-amber-500/30 px-4 sm:px-6 py-2 flex items-center justify-between gap-3 flex-wrap text-xs text-amber-800 dark:text-amber-200">
+          <span>
+            <strong>Stack changed in Architecture.</strong> Regenerate this prompt or rebuild your 7-phase plan so your tools stay in sync.
+          </span>
+          <div className="flex items-center gap-2">
+            {currentPhase && project && (
+              <button
+                onClick={() => generatePrompt(project, currentPhase, selectedTool)}
+                disabled={generating}
+                className="px-2.5 py-1 rounded-md bg-amber-600 hover:bg-amber-500 text-white font-semibold transition-colors"
+              >
+                {generating ? 'Regenerating...' : 'Regenerate Prompt'}
+              </button>
+            )}
+            <Link
+              href={`/planner/architecture?project=${projectId}`}
+              className="px-2.5 py-1 rounded-md border border-amber-400/60 hover:bg-amber-100 dark:hover:bg-amber-500/20 font-semibold transition-colors"
+            >
+              Open Stack Builder
+            </Link>
+          </div>
+        </div>
+      )}
+
       {/* ─────────────────────────────────────────────────────────────
           2. THREE-PANE ARCHITECTURE COCKPIT
           ───────────────────────────────────────────────────────────── */}
@@ -291,10 +317,30 @@ function WorkspaceContent() {
               <span className="text-[11px] font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
                 Phase Navigator
               </span>
-              <span className="text-[10px] font-mono text-purple-600 dark:text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded">
-                Live Roadmap
-              </span>
+              <Link
+                href={`/planner/architecture?project=${projectId}`}
+                className="text-[10px] font-mono text-purple-600 dark:text-purple-400 bg-purple-500/10 hover:bg-purple-500/20 px-2 py-0.5 rounded transition-colors"
+                title="Swap tools in Visual Stack Builder"
+              >
+                Swap Stack ↗
+              </Link>
             </div>
+
+            {project?.stack && (
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                {Object.entries(project.stack)
+                  .filter(([, item]: any) => item?.name)
+                  .slice(0, 6)
+                  .map(([cat, item]: any) => (
+                    <span
+                      key={cat}
+                      className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-white/5 border border-neutral-200/80 dark:border-white/10 text-neutral-600 dark:text-neutral-300"
+                    >
+                      {item.name}
+                    </span>
+                  ))}
+              </div>
+            )}
 
             <div className="space-y-2">
               {phases.map((phase, i) => {

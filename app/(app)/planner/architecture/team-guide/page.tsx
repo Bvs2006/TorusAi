@@ -220,6 +220,18 @@ export default function TeamGuidePage() {
 
           {/* Roles Result Section */}
           <div style={{ flex: '1.2 1 400px' }}>
+            {project?.stack_dirty && roles && (
+              <div style={{ marginBottom: '14px', padding: '10px 14px', borderRadius: '12px', background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.35)', fontSize: '12.5px', color: 'var(--text-heading)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'wrap' }}>
+                <span><strong>Stack changed:</strong> Regenerate role-wise guides so they reflect your updated tools.</span>
+                <button
+                  type="button"
+                  onClick={() => router.push(`/planner/architecture?project=${projectId}`)}
+                  style={{ padding: '5px 10px', borderRadius: '8px', border: '1px solid rgba(245,158,11,0.5)', background: 'var(--surface)', color: '#d97706', fontSize: '11.5px', fontWeight: 700, cursor: 'pointer' }}
+                >
+                  Open Stack Builder
+                </button>
+              </div>
+            )}
             {restoringRoles ? (
               <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px', border: '2px dashed var(--border-subtle)', borderRadius: '24px', textAlign: 'center' }}>
                 <div style={{ width: '24px', height: '24px', border: '3px solid rgba(66,127,131,.2)', borderTopColor: '#427f83', borderRadius: '50%', animation: 'spin 1s linear infinite', marginBottom: '16px' }} />
