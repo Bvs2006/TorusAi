@@ -28,6 +28,19 @@ Describe your idea → get a search-grounded tech stack → visually swap tools 
 
 ---
 
+## Screenshots
+
+### Visual Stack Builder (n8n-Style Interactive Canvas)
+Drag tools from the searchable library, swap providers in place, check live compatibility & free-tier costs, trace MVP features, and export `.cursorrules` / `.env.example` / `ARCHITECTURE.md`.
+
+![Torus AI Visual Stack Builder](docs/screenshots/visual-stack-builder.jpg)
+
+| Landing Page | Dashboard & Daily Streak |
+| :---: | :---: |
+| ![Torus AI Landing Page](docs/screenshots/landing-page.jpg) | ![Torus AI Dashboard](docs/screenshots/dashboard.jpg) |
+
+---
+
 ## Why Torus AI?
 
 AI IDEs like **Cursor**, **Windsurf**, **Bolt.new**, and **Lovable** are great at writing individual functions — but developers still lose hours *before* line one:
