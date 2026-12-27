@@ -3,7 +3,7 @@ import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { adminAuth, adminDb } from '@/utils/firebase/admin'
-import { Plus, Zap, ArrowRight, Clock, Flame, Sparkles, Terminal, Compass, Layers } from 'lucide-react'
+import { Plus, Zap, ArrowRight, Clock, Flame, Sparkles, Terminal, Compass, Layers, FolderKanban, CheckCircle2, Activity } from 'lucide-react'
 import StreakWidget from '@/components/StreakWidget'
 import ActiveProjectList from '@/components/ActiveProjectList'
 
@@ -63,21 +63,21 @@ export default async function DashboardPage({ searchParams }: { searchParams: { 
   const totalPhasesDone = projects.reduce((acc, p) => acc + (p.phases?.filter((ph: any) => ph.status === 'done').length || 0), 0)
 
   return (
-    <div className="p-6 md:p-12 max-w-7xl mx-auto text-neutral-900 dark:text-white/90 font-sans selection:bg-purple-500/30 selection:text-white">
+    <div className="dashboard-page px-5 pt-24 pb-10 sm:px-8 md:px-12 md:pt-28 max-w-[1500px] mx-auto text-neutral-900 dark:text-white/90 font-sans selection:bg-purple-500/30 selection:text-white">
       
       {/* ─────────────────────────────────────────────────────────────
           1. WELCOME HEADER
           ───────────────────────────────────────────────────────────── */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-8 border-b border-neutral-200/80 dark:border-white/[0.08]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 pb-8 border-b border-neutral-200/80 dark:border-white/[0.08]">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-purple-500/30 bg-purple-500/10 text-[11px] font-mono text-purple-700 dark:text-purple-300 uppercase tracking-widest mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-purple-500/20 bg-purple-500/[0.07] text-[10px] font-mono text-purple-700 dark:text-purple-300 uppercase tracking-widest mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
             <span>Workspace Active</span>
           </div>
-          <h1 className="text-3xl md:text-5xl font-serif font-normal text-neutral-900 dark:text-white tracking-tight">
+          <h1 className="text-3xl md:text-[3.25rem] leading-[1.08] font-serif font-normal text-neutral-900 dark:text-white tracking-tight">
             {greeting}, <span className="italic font-light text-neutral-900 dark:text-white/90">{username}</span>
           </h1>
-          <p className="text-neutral-600 dark:text-neutral-400 text-sm md:text-base mt-2">
+          <p className="text-neutral-600 dark:text-neutral-400 text-sm md:text-base mt-3 max-w-2xl leading-relaxed">
             Track your ongoing builds, monitor architecture phases, and generate IDE prompts.
           </p>
         </div>
@@ -95,45 +95,36 @@ export default async function DashboardPage({ searchParams }: { searchParams: { 
       {/* ─────────────────────────────────────────────────────────────
           2. METRICS ROW (PASTEL TINTED CARDS)
           ───────────────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-10">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         
         {/* Total Projects (Ice Blue Tint) */}
-        <div className="rounded-2xl p-6 bg-white dark:bg-[#131b26] border border-neutral-200/90 dark:border-[#1e2e42] shadow-sm dark:shadow-none relative overflow-hidden">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 block mb-2">
-            Total Projects
-          </span>
-          <div className="text-4xl font-bold text-blue-600 dark:text-[#7ca9f4] tracking-tight">
-            {totalProjects}
+        <div className="dashboard-stat rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#131b26] border border-neutral-200/90 dark:border-[#1e2e42] shadow-sm dark:shadow-none relative overflow-hidden">
+          <div className="flex items-start justify-between gap-3">
+            <div><span className="text-[10px] font-mono uppercase tracking-[.16em] text-neutral-500 dark:text-neutral-400 block mb-3">Total Projects</span>
+              <div className="text-4xl font-semibold text-blue-600 dark:text-[#7ca9f4] tracking-tight">{totalProjects}</div></div>
+            <span className="dashboard-stat-icon bg-blue-500/10 text-blue-600 dark:text-blue-300"><FolderKanban size={18} /></span>
           </div>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-2 font-mono">
-            {completedProjects} completed · {activeProjects} active
-          </p>
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-3">{completedProjects} completed <span className="mx-1 text-neutral-300 dark:text-neutral-700">/</span> {activeProjects} in progress</p>
         </div>
 
         {/* Phases Done (Sage Green Tint) */}
-        <div className="rounded-2xl p-6 bg-white dark:bg-[#13241b] border border-neutral-200/90 dark:border-[#1e3b2c] shadow-sm dark:shadow-none relative overflow-hidden">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 block mb-2">
-            Phases Completed
-          </span>
-          <div className="text-4xl font-bold text-emerald-600 dark:text-[#6ee7b7] tracking-tight">
-            {totalPhasesDone}
+        <div className="dashboard-stat rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#13241b] border border-neutral-200/90 dark:border-[#1e3b2c] shadow-sm dark:shadow-none relative overflow-hidden">
+          <div className="flex items-start justify-between gap-3">
+            <div><span className="text-[10px] font-mono uppercase tracking-[.16em] text-neutral-500 dark:text-neutral-400 block mb-3">Phases Completed</span>
+              <div className="text-4xl font-semibold text-emerald-600 dark:text-[#6ee7b7] tracking-tight">{totalPhasesDone}</div></div>
+            <span className="dashboard-stat-icon bg-emerald-500/10 text-emerald-600 dark:text-emerald-300"><CheckCircle2 size={18} /></span>
           </div>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-2 font-mono">
-            Across all project roadmaps
-          </p>
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-3">Across all project roadmaps</p>
         </div>
 
         {/* Torus Streak (Orchid Purple Tint) */}
-        <div className="rounded-2xl p-6 bg-white dark:bg-[#241728] border border-neutral-200/90 dark:border-[#3d2344] shadow-sm dark:shadow-none relative overflow-hidden">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 block mb-2">
-            Streak Status
-          </span>
-          <div className="text-4xl font-bold text-purple-600 dark:text-[#e879f9] tracking-tight flex items-center gap-2">
-            <Flame size={32} className="text-amber-500 fill-amber-500" /> Active
+        <div className="dashboard-stat rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#241728] border border-neutral-200/90 dark:border-[#3d2344] shadow-sm dark:shadow-none relative overflow-hidden">
+          <div className="flex items-start justify-between gap-3">
+            <div><span className="text-[10px] font-mono uppercase tracking-[.16em] text-neutral-500 dark:text-neutral-400 block mb-3">Streak Status</span>
+              <div className="text-3xl font-semibold text-purple-600 dark:text-[#e879f9] tracking-tight flex items-center gap-2"><Flame size={27} className="text-amber-500 fill-amber-500" /> Active</div></div>
+            <span className="dashboard-stat-icon bg-purple-500/10 text-purple-600 dark:text-purple-300"><Activity size={18} /></span>
           </div>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-2 font-mono">
-            Daily architecture progress
-          </p>
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-3">Keep your daily build momentum</p>
         </div>
 
       </div>
@@ -141,7 +132,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: { 
       {/* ─────────────────────────────────────────────────────────────
           3. STREAK WIDGET ROW
           ───────────────────────────────────────────────────────────── */}
-      <div className="mb-10 bg-white dark:bg-[#0c0d15] border border-neutral-200/90 dark:border-white/10 rounded-2xl p-6 shadow-sm dark:shadow-none">
+      <div className="dashboard-panel mb-8 bg-white dark:bg-[#0c0d15] border border-neutral-200/90 dark:border-white/10 rounded-2xl p-5 sm:p-6 shadow-sm dark:shadow-none">
         <div className="flex items-center gap-2 mb-4">
           <Flame size={18} className="text-amber-500 fill-amber-500" />
           <h2 className="text-base font-semibold text-neutral-900 dark:text-white">Daily Torus Streak</h2>
@@ -155,7 +146,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: { 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         
         {/* Active Projects (Left Column) */}
-        <div className="lg:col-span-8 bg-white dark:bg-[#0c0d15] border border-neutral-200/90 dark:border-white/10 rounded-2xl p-6 sm:p-8 shadow-sm dark:shadow-none">
+        <div className="dashboard-panel lg:col-span-8 bg-white dark:bg-[#0c0d15] border border-neutral-200/90 dark:border-white/10 rounded-2xl p-5 sm:p-7 shadow-sm dark:shadow-none">
           <div className="flex items-center justify-between mb-6 pb-4 border-b border-neutral-100 dark:border-white/[0.06]">
             <div className="flex items-center gap-2.5">
               <Clock size={18} className="text-purple-500 dark:text-purple-400" />
@@ -174,7 +165,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: { 
 
         {/* Quick Tools & Shortcuts (Right Column) */}
         <div className="lg:col-span-4 space-y-6">
-          <div className="bg-white dark:bg-[#0c0d15] border border-neutral-200/90 dark:border-white/10 rounded-2xl p-6 shadow-sm dark:shadow-none">
+          <div className="dashboard-panel bg-white dark:bg-[#0c0d15] border border-neutral-200/90 dark:border-white/10 rounded-2xl p-5 shadow-sm dark:shadow-none">
             <div className="flex items-center gap-2 mb-4 pb-3 border-b border-neutral-100 dark:border-white/[0.06]">
               <Zap size={16} className="text-cyan-500 dark:text-cyan-400" />
               <h3 className="text-sm font-bold text-neutral-900 dark:text-white">Developer Shortcuts</h3>

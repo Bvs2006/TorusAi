@@ -94,32 +94,41 @@ export default function ActiveProjectList({ projects }: { projects: any[] }) {
         return (
           <div
             key={proj.id}
-            className="group relative p-4 rounded-xl bg-neutral-50 dark:bg-white/[0.02] border border-neutral-200/80 dark:border-white/5 hover:border-purple-500/40 transition-all flex items-center justify-between gap-4"
+            className="group relative p-4 sm:p-5 rounded-xl bg-neutral-50/80 dark:bg-white/[0.02] border border-neutral-200/80 dark:border-white/5 hover:border-purple-500/40 hover:bg-white dark:hover:bg-white/[0.04] transition-all"
           >
-            <Link href={stepPath} className="flex-1 min-w-0 block">
-              <div className="flex items-center gap-2 mb-1">
-                <h3 className="text-sm font-bold text-neutral-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors truncate">
-                  {proj.name || 'Untitled Architecture'}
-                </h3>
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-neutral-200/60 dark:bg-white/5 text-neutral-600 dark:text-neutral-400">
-                  {resumeStep}
+            <div className="flex items-center justify-between gap-4">
+              <Link href={stepPath} className="flex-1 min-w-0 block">
+                <div className="flex items-center gap-2 mb-1.5">
+                  <h3 className="text-sm font-bold text-neutral-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors truncate">
+                    {proj.name || 'Untitled Architecture'}
+                  </h3>
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-neutral-200/60 dark:bg-white/5 text-neutral-600 dark:text-neutral-400 shrink-0">
+                    {resumeStep}
+                  </span>
+                </div>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1">
+                  {proj.idea || 'No description provided.'}
+                </p>
+              </Link>
+
+              <div className="flex items-center gap-3 shrink-0">
+                <span className="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400">
+                  {progress}%
                 </span>
+                <Link href={stepPath} className="w-8 h-8 rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/[0.04] text-neutral-500 dark:text-neutral-300 hover:text-purple-600 dark:hover:text-purple-300 flex items-center justify-center transition-colors" aria-label={`Continue ${proj.name || 'project'}`}>
+                  <ArrowRight size={14} />
+                </Link>
               </div>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1">
-                {proj.idea || 'No description provided.'}
-              </p>
-            </Link>
-
-            <div className="flex items-center gap-3 shrink-0">
-              <div className="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-500/20">
-                {progress}%
+            </div>
+            <div className="mt-4 flex items-center gap-3">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-200 dark:bg-white/10" role="progressbar" aria-label={`${proj.name || 'Project'} completion`} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+                <div className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-[width] duration-500" style={{ width: `${progress}%` }} />
               </div>
-
               <button
                 type="button"
                 onClick={() => handleDelete(proj.id, proj.name)}
                 disabled={isDeleting}
-                className="w-8 h-8 rounded-lg border border-rose-200 dark:border-rose-500/20 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 flex items-center justify-center transition-colors disabled:opacity-40"
+                className="w-7 h-7 rounded-lg text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 flex items-center justify-center transition-colors disabled:opacity-40"
                 aria-label={`Delete ${proj.name || 'project'}`}
                 title="Delete project"
               >

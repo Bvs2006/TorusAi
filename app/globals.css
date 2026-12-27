@@ -360,6 +360,29 @@ html.has-scroll-reveal .landing-page [data-scroll-reveal].scroll-revealed {
 .landing-page main > section#hero {
   padding-top: clamp(4.5rem, 9vw, 7.5rem);
 }
+
+/* Dashboard surfaces and metric cards. */
+.dashboard-page { min-height: calc(100vh - 4rem); }
+html:not(.dark) .dashboard-page {
+  background: radial-gradient(ellipse at 82% 0%, rgba(99,102,241,.08), transparent 34rem);
+}
+.dashboard-stat,
+.dashboard-panel { transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.dashboard-stat:hover,
+.dashboard-panel:hover { border-color: rgba(139,92,246,.28); box-shadow: 0 12px 32px rgba(15,23,42,.045); }
+:root.dark .dashboard-stat:hover,
+:root.dark .dashboard-panel:hover { box-shadow: 0 16px 40px rgba(0,0,0,.16); }
+.dashboard-stat-icon {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-stat, .dashboard-panel { transition: none; }
+}
 .landing-page main > section#hero h1 {
   letter-spacing: -.045em;
 }
